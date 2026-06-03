@@ -17,7 +17,6 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
 
     public void register(RegisterRequest request) {
-        // Проверка уникальности email
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Пользователь с таким email уже существует");
         }
