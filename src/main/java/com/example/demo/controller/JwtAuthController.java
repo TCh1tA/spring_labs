@@ -19,7 +19,6 @@ public class JwtAuthController {
 
     @PostMapping("/login")
     public String login(@RequestBody @Valid LoginRequest request) {
-        // Аутентификация пользователя
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getEmail(),
@@ -27,7 +26,6 @@ public class JwtAuthController {
                 )
         );
 
-        // Генерация JWT токена
         String token = jwtService.generateToken(request.getEmail());
 
         return token;
